@@ -11,5 +11,5 @@
 
 Your project is live at:
 
-**[https://vercel.com/omachildas-projects/v0-myafrica-farm](https://myafrica-farm.vercel.app/)**
+**[https://vercel.com/omachildas-projects/myafrica-farm](https://myafrica-farm.vercel.app/)**
 
