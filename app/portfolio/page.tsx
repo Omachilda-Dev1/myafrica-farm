@@ -52,11 +52,11 @@ import {
 import { cn } from "@/lib/utils";
 
 const COLORS = [
-  "hsl(var(--chart-1))",
-  "hsl(var(--chart-2))",
-  "hsl(var(--chart-3))",
-  "hsl(var(--chart-4))",
-  "hsl(var(--chart-5))",
+  "var(--chart-1)",
+  "var(--chart-2)",
+  "var(--chart-3)",
+  "var(--chart-4)",
+  "var(--chart-5)",
 ];
 
 export default function PortfolioPage() {
@@ -69,33 +69,27 @@ export default function PortfolioPage() {
   const avgROI = investments.reduce((sum, inv) => sum + inv.roi, 0) / investments.length;
 
   return (
-    <main className="min-h-screen">
+    <main id="main" className="min-h-screen">
       <Navigation />
 
       {/* Hero Section */}
       <section className="pt-28 pb-8 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background" />
-        <div className="absolute top-20 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
 
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <FadeInUp>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div>
-                <Badge variant="outline" className="mb-4 px-4 py-1.5 text-primary border-primary/30">
-                  Portfolio
-                </Badge>
-                <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-                  Investment<br />
-                  <span className="text-gradient font-serif italic">Portfolio</span>
+                                <h1 className="text-3xl md:text-4xl font-medium tracking-tight text-foreground mb-2">
+                  Your portfolio
                 </h1>
                 <p className="text-muted-foreground">
-                  Track and manage your agricultural investments
+                  Each farm you fund, what it has paid and when it pays next.
                 </p>
               </div>
               <div className="flex gap-3">
                 <Link href="/marketplace">
                   <Button className="rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground">
-                    Add Investment
+                    Fund a farm
                   </Button>
                 </Link>
               </div>
@@ -107,14 +101,14 @@ export default function PortfolioPage() {
       {/* Summary Cards */}
       <section className="pb-8">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="grid md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <FadeInUp delay={0}>
               <div className="glass-heavy rounded-2xl p-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                     <DollarSign className="w-5 h-5 text-primary" />
                   </div>
-                  <span className="text-sm text-muted-foreground">Total Invested</span>
+                  <span className="text-sm text-muted-foreground">Total invested</span>
                 </div>
                 <p className="text-2xl font-bold text-foreground">
                   $<AnimatedCounter end={totalInvested} />
@@ -126,9 +120,9 @@ export default function PortfolioPage() {
               <div className="glass-heavy rounded-2xl p-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
-                    <BarChart3 className="w-5 h-5 text-accent" />
+                    <BarChart3 className="w-5 h-5 text-chart-1" />
                   </div>
-                  <span className="text-sm text-muted-foreground">Portfolio Value</span>
+                  <span className="text-sm text-muted-foreground">Portfolio value</span>
                 </div>
                 <p className="text-2xl font-bold text-foreground">
                   $<AnimatedCounter end={totalValue} />
@@ -139,10 +133,10 @@ export default function PortfolioPage() {
             <FadeInUp delay={0.1}>
               <div className="glass-heavy rounded-2xl p-6">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-green-500" />
+                  <div className="w-10 h-10 rounded-lg bg-chart-1/10 flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-chart-1" />
                   </div>
-                  <span className="text-sm text-muted-foreground">Total Returns</span>
+                  <span className="text-sm text-muted-foreground">Total returns</span>
                 </div>
                 <p className="text-2xl font-bold text-primary">
                   +$<AnimatedCounter end={totalReturns} />
@@ -170,13 +164,13 @@ export default function PortfolioPage() {
       {/* Charts Row */}
       <section className="py-8">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="grid lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Asset Allocation Pie Chart */}
             <FadeInUp delay={0.2}>
               <div className="glass-heavy rounded-3xl p-6">
-                <h2 className="text-xl font-bold text-foreground mb-6 flex items-center gap-2">
+                <h2 className="text-xl font-medium tracking-tight text-foreground mb-6 flex items-center gap-2">
                   <PieChartIcon className="w-5 h-5 text-primary" />
-                  Asset Allocation
+                  Asset allocation
                 </h2>
                 <div className="flex flex-col md:flex-row items-center gap-6">
                   <div className="w-48 h-48">
@@ -200,8 +194,8 @@ export default function PortfolioPage() {
                         </Pie>
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "hsl(var(--card))",
-                            border: "1px solid hsl(var(--border))",
+                            backgroundColor: "var(--card)",
+                            border: "1px solid var(--border)",
                             borderRadius: "12px",
                           }}
                           formatter={(value: number) => [`${value.toFixed(1)}%`, "Allocation"]}
@@ -237,9 +231,9 @@ export default function PortfolioPage() {
             {/* Individual Farm Performance */}
             <FadeInUp delay={0.25}>
               <div className="glass-heavy rounded-3xl p-6">
-                <h2 className="text-xl font-bold text-foreground mb-6 flex items-center gap-2">
+                <h2 className="text-xl font-medium tracking-tight text-foreground mb-6 flex items-center gap-2">
                   <Activity className="w-5 h-5 text-primary" />
-                  Farm Performance
+                  Farm performance
                 </h2>
                 <div className="space-y-4">
                   {investments.map((investment) => {
@@ -258,8 +252,8 @@ export default function PortfolioPage() {
                               className={cn(
                                 "text-xs",
                                 isPositive
-                                  ? "bg-green-500/10 text-green-500"
-                                  : "bg-red-500/10 text-red-500"
+                                  ? "bg-chart-1/10 text-chart-1"
+                                  : "bg-red-700/10 text-red-700"
                               )}
                             >
                               {isPositive ? "+" : ""}
@@ -295,7 +289,7 @@ export default function PortfolioPage() {
           <FadeInUp delay={0.3}>
             <div className="glass-heavy rounded-3xl p-6">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-bold text-foreground">All Investments</h2>
+                <h2 className="text-xl font-medium tracking-tight text-foreground">All investments</h2>
                 <div className="flex gap-2">
                   <Button
                     variant={selectedView === "table" ? "secondary" : "ghost"}
@@ -343,9 +337,9 @@ export default function PortfolioPage() {
                             <Badge
                               className={cn(
                                 "capitalize",
-                                investment.status === "active" && "bg-green-500/10 text-green-500",
-                                investment.status === "matured" && "bg-blue-500/10 text-blue-500",
-                                investment.status === "pending" && "bg-yellow-500/10 text-yellow-500"
+                                investment.status === "active" && "bg-chart-1/10 text-chart-1",
+                                investment.status === "matured" && "bg-muted text-foreground",
+                                investment.status === "pending" && "bg-amber-700/10 text-amber-700"
                               )}
                             >
                               {investment.status}
@@ -371,7 +365,7 @@ export default function PortfolioPage() {
                   </Table>
                 </div>
               ) : (
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {investments.map((investment) => {
                     const farm = farms.find((f) => f.id === investment.farmId);
                     return (
@@ -382,9 +376,9 @@ export default function PortfolioPage() {
                               <Badge
                                 className={cn(
                                   "capitalize",
-                                  investment.status === "active" && "bg-green-500/10 text-green-500",
-                                  investment.status === "matured" && "bg-blue-500/10 text-blue-500",
-                                  investment.status === "pending" && "bg-yellow-500/10 text-yellow-500"
+                                  investment.status === "active" && "bg-chart-1/10 text-chart-1",
+                                  investment.status === "matured" && "bg-muted text-foreground",
+                                  investment.status === "pending" && "bg-amber-700/10 text-amber-700"
                                 )}
                               >
                                 {investment.status}

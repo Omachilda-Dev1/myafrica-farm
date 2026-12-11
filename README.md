@@ -1,6 +1,6 @@
 # MyAfrica Farm
 
-A platform connecting investors with African agricultural projects — browse farms, invest, track your portfolio, and measure real-world impact.
+Fund a coffee, tea or cocoa harvest across Africa from $1,000, then follow it from planting to payout.
 
 **Live:** https://myafrica-farm.vercel.app/
 
@@ -8,13 +8,13 @@ A platform connecting investors with African agricultural projects — browse fa
 
 ## What it does
 
-MyAfrica Farm lets investors discover and fund agricultural projects across Africa (coffee, tea, cocoa, avocado, citrus, grapes, and more). Each farm listing shows funding progress, expected ROI, risk level, and farmer details. Investors get a full dashboard with portfolio analytics, transaction history, and sustainability impact metrics.
+MyAfrica Farm lets investors discover and fund agricultural projects across Africa (coffee, tea, cocoa, avocado, citrus, grapes, and more). Each farm listing shows funding progress, expected ROI, risk level, and farmer details. Investors get a dashboard with portfolio analytics, payouts and wallet history.
 
 ## Pages
 
 | Route | Description |
 |---|---|
-| `/` | Landing page with featured farms, impact stats, and testimonials |
+| `/` | Homepage: a static page, `public/home.html`, served at `/` by a rewrite in `next.config.mjs` |
 | `/marketplace` | Browse all available farm investment opportunities |
 | `/project/[id]` | Individual farm detail and investment flow |
 | `/portfolio` | Your active investments and asset allocation |
@@ -30,7 +30,6 @@ MyAfrica Farm lets investors discover and fund agricultural projects across Afri
 - [Tailwind CSS v4](https://tailwindcss.com/)
 - [Radix UI](https://www.radix-ui.com/) + [shadcn/ui](https://ui.shadcn.com/)
 - [Recharts](https://recharts.org/) for data visualization
-- [next-themes](https://github.com/pacocoursey/next-themes) for dark/light mode
 - [Vercel Analytics](https://vercel.com/analytics)
 
 ## Getting started
@@ -56,14 +55,18 @@ pnpm start
 ## Project structure
 
 ```
-app/                  # Next.js App Router pages
+app/                  # Next.js App Router pages (marketplace, dashboard, ...)
 components/
-  landing/            # Hero, featured farms, impact, testimonials
+  navigation.tsx      # Shared header
+  footer.tsx          # Shared footer
   ui/                 # Reusable UI primitives
 lib/
   mock-data.ts        # Data models and mock dataset
   utils.ts            # Shared utilities
-public/images/        # Farm and hero images
+public/
+  home.html           # The homepage (plain HTML, CSS and JS)
+  assets/             # Homepage styles, scripts and photographs
+  credits.html        # Photograph licences (Wikimedia Commons)
 ```
 
 ## Data

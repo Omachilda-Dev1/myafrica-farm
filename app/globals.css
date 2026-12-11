@@ -3,96 +3,89 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* MyAfrica Farm - Cinematic Agritech Theme */
+/*
+ * MyAfrica Farm app theme.
+ * The same palette as the homepage (public/home.html): a white ground, a near-black
+ * ink for text and the main buttons, one light grey surface, and a mint accent used
+ * sparingly for state (the current step, a paid return, chart highlights).
+ */
 :root {
-  /* Light mode - Warm beige & forest tones */
-  --background: oklch(0.97 0.01 90);
-  --foreground: oklch(0.25 0.04 50);
-  --card: oklch(0.99 0.005 90 / 0.7);
-  --card-foreground: oklch(0.25 0.04 50);
-  --popover: oklch(0.99 0.005 90 / 0.9);
-  --popover-foreground: oklch(0.25 0.04 50);
-  --primary: oklch(0.45 0.12 145);
-  --primary-foreground: oklch(0.98 0.01 90);
-  --secondary: oklch(0.40 0.06 55);
-  --secondary-foreground: oklch(0.98 0.01 90);
-  --muted: oklch(0.92 0.02 90);
-  --muted-foreground: oklch(0.45 0.03 50);
-  --accent: oklch(0.75 0.15 95);
-  --accent-foreground: oklch(0.25 0.04 50);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.98 0.01 90);
-  --border: oklch(0.85 0.02 90 / 0.5);
-  --input: oklch(0.92 0.02 90);
-  --ring: oklch(0.55 0.15 145);
-  /* Chart colors - emerald, gold, forest, beige, brown */
-  --chart-1: oklch(0.65 0.18 155);
-  --chart-2: oklch(0.75 0.15 95);
-  --chart-3: oklch(0.35 0.08 145);
-  --chart-4: oklch(0.85 0.08 90);
-  --chart-5: oklch(0.45 0.08 55);
-  --radius: 1rem;
-  /* Custom tokens for glassmorphism */
-  --glass: oklch(0.99 0.005 90 / 0.6);
-  --glass-border: oklch(1 0 0 / 0.2);
-  --glow-emerald: oklch(0.7 0.2 155 / 0.4);
-  --glow-gold: oklch(0.8 0.15 95 / 0.5);
-  --sidebar: oklch(0.98 0.01 90);
-  --sidebar-foreground: oklch(0.25 0.04 50);
-  --sidebar-primary: oklch(0.45 0.12 145);
-  --sidebar-primary-foreground: oklch(0.98 0.01 90);
-  --sidebar-accent: oklch(0.92 0.02 90);
-  --sidebar-accent-foreground: oklch(0.25 0.04 50);
-  --sidebar-border: oklch(0.85 0.02 90 / 0.5);
-  --sidebar-ring: oklch(0.55 0.15 145);
+  --background: #ffffff;
+  --foreground: #232323;
+  --card: #ffffff;
+  --card-foreground: #232323;
+  --popover: #ffffff;
+  --popover-foreground: #232323;
+  --primary: #232323;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f3f3;
+  --secondary-foreground: #232323;
+  --muted: #f3f3f3;
+  --muted-foreground: #686868;
+  --accent: #a1ffcb;
+  --accent-foreground: #232323;
+  --success: #1f7a4d;
+  --destructive: #c2410c;
+  --destructive-foreground: #ffffff;
+  --border: rgb(35 35 35 / 0.12);
+  --input: rgb(35 35 35 / 0.16);
+  --ring: #232323;
+  --chart-1: #1f7a4d;
+  --chart-2: #5fc48b;
+  --chart-3: #232323;
+  --chart-4: #b5b5b5;
+  --chart-5: #c49a6c;
+  --radius: 0.75rem;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #232323;
+  --sidebar-primary: #232323;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3f3f3;
+  --sidebar-accent-foreground: #232323;
+  --sidebar-border: rgb(35 35 35 / 0.12);
+  --sidebar-ring: #232323;
 }
 
 .dark {
-  /* Dark mode - Deep forest & coffee tones */
-  --background: oklch(0.12 0.02 145);
-  --foreground: oklch(0.95 0.02 90);
-  --card: oklch(0.18 0.03 145 / 0.7);
-  --card-foreground: oklch(0.95 0.02 90);
-  --popover: oklch(0.15 0.025 145 / 0.95);
-  --popover-foreground: oklch(0.95 0.02 90);
-  --primary: oklch(0.7 0.18 155);
-  --primary-foreground: oklch(0.12 0.02 145);
-  --secondary: oklch(0.55 0.08 55);
-  --secondary-foreground: oklch(0.95 0.02 90);
-  --muted: oklch(0.22 0.03 145);
-  --muted-foreground: oklch(0.65 0.02 90);
-  --accent: oklch(0.75 0.15 95);
-  --accent-foreground: oklch(0.12 0.02 145);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.95 0.02 90);
-  --border: oklch(0.3 0.04 145 / 0.5);
-  --input: oklch(0.22 0.03 145);
-  --ring: oklch(0.7 0.18 155);
-  /* Chart colors for dark mode */
-  --chart-1: oklch(0.7 0.2 155);
-  --chart-2: oklch(0.8 0.18 95);
-  --chart-3: oklch(0.55 0.12 145);
-  --chart-4: oklch(0.75 0.1 90);
-  --chart-5: oklch(0.6 0.1 55);
-  /* Custom tokens for glassmorphism */
-  --glass: oklch(0.2 0.03 145 / 0.5);
-  --glass-border: oklch(0.5 0.08 155 / 0.3);
-  --glow-emerald: oklch(0.6 0.2 155 / 0.3);
-  --glow-gold: oklch(0.7 0.15 95 / 0.3);
-  --sidebar: oklch(0.15 0.025 145);
-  --sidebar-foreground: oklch(0.95 0.02 90);
-  --sidebar-primary: oklch(0.7 0.18 155);
-  --sidebar-primary-foreground: oklch(0.12 0.02 145);
-  --sidebar-accent: oklch(0.22 0.03 145);
-  --sidebar-accent-foreground: oklch(0.95 0.02 90);
-  --sidebar-border: oklch(0.3 0.04 145 / 0.5);
-  --sidebar-ring: oklch(0.7 0.18 155);
+  --background: #161616;
+  --foreground: #f5f5f5;
+  --card: #1e1e1e;
+  --card-foreground: #f5f5f5;
+  --popover: #1e1e1e;
+  --popover-foreground: #f5f5f5;
+  --primary: #a1ffcb;
+  --primary-foreground: #161616;
+  --secondary: #262626;
+  --secondary-foreground: #f5f5f5;
+  --muted: #262626;
+  --muted-foreground: #a4a4a4;
+  --accent: #a1ffcb;
+  --accent-foreground: #161616;
+  --success: #6fdc9c;
+  --destructive: #f97316;
+  --destructive-foreground: #161616;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #a1ffcb;
+  --chart-1: #6fdc9c;
+  --chart-2: #a1ffcb;
+  --chart-3: #f5f5f5;
+  --chart-4: #6b6b6b;
+  --chart-5: #d9b48a;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #a1ffcb;
+  --sidebar-primary-foreground: #161616;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #f5f5f5;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-ring: #a1ffcb;
 }
 
 @theme inline {
-  --font-sans: 'Outfit', 'Geist', 'Geist Fallback', sans-serif;
-  --font-serif: 'Playfair Display', serif;
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --font-sans: var(--font-urbanist), system-ui, sans-serif;
+  --font-serif: var(--font-urbanist), system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -107,6 +100,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -130,166 +124,57 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  /* Glassmorphism & Effects */
-  --color-glass: var(--glass);
-  --color-glass-border: var(--glass-border);
-  --color-glow-emerald: var(--glow-emerald);
-  --color-glow-gold: var(--glow-gold);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  html {
-    scroll-behavior: smooth;
-  }
   body {
     @apply bg-background text-foreground;
-    overflow-x: hidden;
+    font-feature-settings: "ss01";
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
+  h1 {
+    font-weight: 450;
+    letter-spacing: -0.035em;
   }
 }
 
-/* Glassmorphism Utilities */
-.glass {
-  background: var(--glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-}
-
-.glass-heavy {
-  background: var(--glass);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--glass-border);
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-/* Glow Effects */
-.glow-emerald {
-  box-shadow: 
-    0 0 20px var(--glow-emerald),
-    0 0 40px var(--glow-emerald),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.glow-gold {
-  box-shadow: 
-    0 0 20px var(--glow-gold),
-    0 0 40px var(--glow-gold),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.glow-border-emerald {
-  border: 1px solid var(--glow-emerald);
-  box-shadow: 0 0 15px var(--glow-emerald);
-}
-
-/* Animated Gradient Background */
-.gradient-bg {
-  background: linear-gradient(
-    135deg,
-    var(--background) 0%,
-    oklch(0.2 0.05 145) 50%,
-    oklch(0.15 0.03 55) 100%
-  );
-  background-size: 400% 400%;
-  animation: gradient-shift 15s ease infinite;
-}
-
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-/* Parallax Section */
-.parallax-section {
-  transform-style: preserve-3d;
-  perspective: 1000px;
-}
-
-/* Cinematic Text Gradient */
-.text-gradient {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--primary) 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: text-shimmer 3s linear infinite;
-}
-
-@keyframes text-shimmer {
-  0% { background-position: 0% center; }
-  100% { background-position: 200% center; }
-}
-
-/* Pulse Glow Animation */
-@keyframes pulse-glow {
-  0%, 100% { 
-    box-shadow: 0 0 20px var(--glow-emerald);
-    transform: scale(1);
+/*
+ * Surfaces. The pages were written with "glass" panels; they now draw as plain cards:
+ * an opaque fill, a 1px hairline, no blur and no glow.
+ */
+@layer components {
+  .glass,
+  .glass-heavy {
+    background: var(--card);
+    border: 1px solid var(--border);
   }
-  50% { 
-    box-shadow: 0 0 40px var(--glow-emerald), 0 0 60px var(--glow-gold);
-    transform: scale(1.02);
+  .text-gradient {
+    color: inherit;
+  }
+  .glow-emerald,
+  .glow-gold,
+  .glow-border-emerald,
+  .pulse-glow {
+    box-shadow: none;
+  }
+  .card-tilt {
+    transition: transform 200ms ease-out;
+  }
+  .card-tilt:hover {
+    transform: translateY(-2px);
   }
 }
 
-.pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-/* Floating Animation */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-.float {
-  animation: float 4s ease-in-out infinite;
-}
-
-/* Hero Video Overlay */
-.hero-overlay {
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.4) 0%,
-    rgba(0, 0, 0, 0.2) 50%,
-    rgba(0, 0, 0, 0.6) 100%
-  );
-}
-
-/* Scrollbar Styling */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--muted);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--primary);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
-}
-
-/* Card Tilt Hover Effect */
-.card-tilt {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card-tilt:hover {
-  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-5px);
-  box-shadow: 
-    0 20px 40px rgba(0, 0, 0, 0.15),
-    0 0 30px var(--glow-emerald);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
 }

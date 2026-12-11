@@ -75,19 +75,21 @@ const performanceData = [
   { month: "Dec", portfolio: 124650, market: 95000, benchmark: 98000 },
 ];
 
+// From the five investments on the portfolio page ($70,000 in total)
 const allocationData = [
-  { name: "Coffee", value: 35, color: "hsl(var(--chart-1))" },
-  { name: "Avocado", value: 25, color: "hsl(var(--chart-2))" },
-  { name: "Tea", value: 20, color: "hsl(var(--chart-3))" },
-  { name: "Macadamia", value: 12, color: "hsl(var(--chart-4))" },
-  { name: "Vanilla", value: 8, color: "hsl(var(--chart-5))" },
+  { name: "Grapes", value: 35.7, color: "var(--chart-1)" },
+  { name: "Coffee", value: 21.4, color: "var(--chart-2)" },
+  { name: "Tea", value: 17.1, color: "var(--chart-3)" },
+  { name: "Avocado", value: 14.3, color: "var(--chart-5)" },
+  { name: "Citrus", value: 11.4, color: "var(--chart-4)" },
 ];
 
 const regionData = [
-  { name: "Kenya", value: 40, color: "hsl(var(--chart-1))" },
-  { name: "Ethiopia", value: 25, color: "hsl(var(--chart-2))" },
-  { name: "Ghana", value: 20, color: "hsl(var(--chart-3))" },
-  { name: "Tanzania", value: 15, color: "hsl(var(--chart-4))" },
+  { name: "South Africa", value: 35.7, color: "var(--chart-1)" },
+  { name: "Tanzania", value: 21.4, color: "var(--chart-2)" },
+  { name: "Kenya", value: 17.1, color: "var(--chart-3)" },
+  { name: "Ethiopia", value: 14.3, color: "var(--chart-5)" },
+  { name: "Egypt", value: 11.4, color: "var(--chart-4)" },
 ];
 
 const monthlyReturns = [
@@ -110,13 +112,13 @@ const riskMetrics = [
   { metric: "Liquidity", value: 78, fullMark: 100 },
   { metric: "Diversification", value: 85, fullMark: 100 },
   { metric: "ESG Score", value: 92, fullMark: 100 },
-  { metric: "Risk-Adjusted Return", value: 88, fullMark: 100 },
-  { metric: "Market Correlation", value: 45, fullMark: 100 },
+  { metric: "Risk-adjusted", value: 88, fullMark: 100 },
+  { metric: "Correlation", value: 45, fullMark: 100 },
 ];
 
 const kpis = [
   {
-    label: "Total Return",
+    label: "Total return",
     value: 34.2,
     suffix: "%",
     change: 8.5,
@@ -124,7 +126,7 @@ const kpis = [
     icon: TrendingUp,
   },
   {
-    label: "Annual Yield",
+    label: "Annual yield",
     value: 18.5,
     suffix: "%",
     change: 2.3,
@@ -132,7 +134,7 @@ const kpis = [
     icon: BarChart3,
   },
   {
-    label: "Sharpe Ratio",
+    label: "Sharpe ratio",
     value: 1.85,
     suffix: "",
     change: 0.12,
@@ -140,7 +142,7 @@ const kpis = [
     icon: LineChart,
   },
   {
-    label: "Max Drawdown",
+    label: "Max drawdown",
     value: -8.2,
     suffix: "%",
     change: 1.5,
@@ -156,17 +158,17 @@ export default function AnalyticsPage() {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      <main className="pt-24 pb-20">
+      <main id="main" className="pt-24 pb-20">
         <div className="container mx-auto px-4 md:px-6">
           {/* Header */}
           <FadeIn>
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
               <div>
-                <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-                  Portfolio Analytics
+                <h1 className="text-3xl md:text-4xl font-medium tracking-tight text-foreground mb-2">
+                  Returns by farm and crop
                 </h1>
                 <p className="text-muted-foreground">
-                  Deep insights into your agricultural investments
+                  How your money is spread and what each harvest has paid.
                 </p>
               </div>
               <div className="flex items-center gap-3">
@@ -180,7 +182,7 @@ export default function AnalyticsPage() {
                     <SelectItem value="3m">3 Months</SelectItem>
                     <SelectItem value="6m">6 Months</SelectItem>
                     <SelectItem value="1y">1 Year</SelectItem>
-                    <SelectItem value="all">All Time</SelectItem>
+                    <SelectItem value="all">All time</SelectItem>
                   </SelectContent>
                 </Select>
                 <Button variant="outline" className="glass bg-transparent">
@@ -192,29 +194,17 @@ export default function AnalyticsPage() {
           </FadeIn>
 
           {/* KPI Cards */}
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <StaggerContainer className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
             {kpis.map((kpi, index) => (
               <StaggerItem key={kpi.label}>
-                <Card className="glass-heavy card-tilt overflow-hidden">
-                  <CardContent className="p-6">
+                <Card className="glass-heavy overflow-hidden">
+                  <CardContent className="p-4 sm:p-6">
                     <div className="flex items-start justify-between mb-4">
                       <div className="p-2 rounded-xl bg-primary/10">
                         <kpi.icon className="w-5 h-5 text-primary" />
                       </div>
-                      <Badge
-                        variant={kpi.positive ? "default" : "destructive"}
-                        className="text-xs"
-                      >
-                        {kpi.positive ? (
-                          <ArrowUpRight className="w-3 h-3 mr-1" />
-                        ) : (
-                          <ArrowDownRight className="w-3 h-3 mr-1" />
-                        )}
-                        {Math.abs(kpi.change)}
-                        {kpi.suffix || "%"}
-                      </Badge>
                     </div>
-                    <div className="text-3xl font-bold text-foreground mb-1">
+                    <div className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground mb-1">
                       <AnimatedCounter
                         value={kpi.value}
                         decimals={kpi.suffix === "%" ? 1 : 2}
@@ -236,15 +226,15 @@ export default function AnalyticsPage() {
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-lg font-semibold">
-                      Performance Comparison
+                      Performance comparison
                     </CardTitle>
                     <div className="flex items-center gap-4 text-sm">
                       <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-primary" />
+                        <div className="w-3 h-3 rounded-full bg-chart-1" />
                         <span className="text-muted-foreground">Portfolio</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-accent" />
+                        <div className="w-3 h-3 rounded-full bg-chart-5" />
                         <span className="text-muted-foreground">Market</span>
                       </div>
                     </div>
@@ -264,12 +254,12 @@ export default function AnalyticsPage() {
                           >
                             <stop
                               offset="5%"
-                              stopColor="hsl(var(--primary))"
+                              stopColor="var(--chart-1)"
                               stopOpacity={0.4}
                             />
                             <stop
                               offset="95%"
-                              stopColor="hsl(var(--primary))"
+                              stopColor="var(--chart-1)"
                               stopOpacity={0}
                             />
                           </linearGradient>
@@ -282,34 +272,34 @@ export default function AnalyticsPage() {
                           >
                             <stop
                               offset="5%"
-                              stopColor="hsl(var(--accent))"
+                              stopColor="var(--chart-5)"
                               stopOpacity={0.4}
                             />
                             <stop
                               offset="95%"
-                              stopColor="hsl(var(--accent))"
+                              stopColor="var(--chart-5)"
                               stopOpacity={0}
                             />
                           </linearGradient>
                         </defs>
                         <CartesianGrid
                           strokeDasharray="3 3"
-                          stroke="hsl(var(--border))"
+                          stroke="var(--border)"
                         />
                         <XAxis
                           dataKey="month"
-                          stroke="hsl(var(--muted-foreground))"
+                          stroke="var(--muted-foreground)"
                           fontSize={12}
                         />
                         <YAxis
-                          stroke="hsl(var(--muted-foreground))"
+                          stroke="var(--muted-foreground)"
                           fontSize={12}
                           tickFormatter={(value) => `$${value / 1000}k`}
                         />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "hsl(var(--card))",
-                            border: "1px solid hsl(var(--border))",
+                            backgroundColor: "var(--card)",
+                            border: "1px solid var(--border)",
                             borderRadius: "12px",
                           }}
                           formatter={(value: number) => [
@@ -319,14 +309,14 @@ export default function AnalyticsPage() {
                         <Area
                           type="monotone"
                           dataKey="portfolio"
-                          stroke="hsl(var(--primary))"
+                          stroke="var(--chart-1)"
                           strokeWidth={2}
                           fill="url(#portfolioGradient)"
                         />
                         <Area
                           type="monotone"
                           dataKey="market"
-                          stroke="hsl(var(--accent))"
+                          stroke="var(--chart-5)"
                           strokeWidth={2}
                           fill="url(#marketGradient)"
                         />
@@ -342,28 +332,28 @@ export default function AnalyticsPage() {
               <Card className="glass-heavy h-full">
                 <CardHeader>
                   <CardTitle className="text-lg font-semibold">
-                    Risk Profile
+                    Risk profile
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="h-72">
                     <ResponsiveContainer width="100%" height="100%">
-                      <RadarChart data={riskMetrics}>
-                        <PolarGrid stroke="hsl(var(--border))" />
+                      <RadarChart data={riskMetrics} outerRadius="68%" margin={{ top: 8, right: 24, bottom: 8, left: 24 }}>
+                        <PolarGrid stroke="var(--border)" />
                         <PolarAngleAxis
                           dataKey="metric"
-                          tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }}
+                          tick={{ fill: "var(--muted-foreground)", fontSize: 10 }}
                         />
                         <PolarRadiusAxis
                           angle={30}
                           domain={[0, 100]}
-                          tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }}
+                          tick={{ fill: "var(--muted-foreground)", fontSize: 10 }}
                         />
                         <Radar
                           name="Score"
                           dataKey="value"
-                          stroke="hsl(var(--primary))"
-                          fill="hsl(var(--primary))"
+                          stroke="var(--chart-1)"
+                          fill="var(--chart-1)"
                           fillOpacity={0.3}
                           strokeWidth={2}
                         />
@@ -383,7 +373,7 @@ export default function AnalyticsPage() {
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-lg font-semibold">
-                      Crop Allocation
+                      Crop allocation
                     </CardTitle>
                     <Leaf className="w-5 h-5 text-primary" />
                   </div>
@@ -408,8 +398,8 @@ export default function AnalyticsPage() {
                           </Pie>
                           <Tooltip
                             contentStyle={{
-                              backgroundColor: "hsl(var(--card))",
-                              border: "1px solid hsl(var(--border))",
+                              backgroundColor: "var(--card)",
+                              border: "1px solid var(--border)",
                               borderRadius: "12px",
                             }}
                           />
@@ -448,7 +438,7 @@ export default function AnalyticsPage() {
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-lg font-semibold">
-                      Monthly Returns
+                      Monthly returns
                     </CardTitle>
                     <BarChart3 className="w-5 h-5 text-primary" />
                   </div>
@@ -459,22 +449,22 @@ export default function AnalyticsPage() {
                       <BarChart data={monthlyReturns}>
                         <CartesianGrid
                           strokeDasharray="3 3"
-                          stroke="hsl(var(--border))"
+                          stroke="var(--border)"
                         />
                         <XAxis
                           dataKey="month"
-                          stroke="hsl(var(--muted-foreground))"
+                          stroke="var(--muted-foreground)"
                           fontSize={12}
                         />
                         <YAxis
-                          stroke="hsl(var(--muted-foreground))"
+                          stroke="var(--muted-foreground)"
                           fontSize={12}
                           tickFormatter={(value) => `${value}%`}
                         />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "hsl(var(--card))",
-                            border: "1px solid hsl(var(--border))",
+                            backgroundColor: "var(--card)",
+                            border: "1px solid var(--border)",
                             borderRadius: "12px",
                           }}
                           formatter={(value: number) => [`${value}%`, "Return"]}
@@ -482,7 +472,7 @@ export default function AnalyticsPage() {
                         <Bar
                           dataKey="return"
                           radius={[4, 4, 0, 0]}
-                          fill="hsl(var(--primary))"
+                          fill="var(--chart-1)"
                         />
                       </BarChart>
                     </ResponsiveContainer>
@@ -498,13 +488,13 @@ export default function AnalyticsPage() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg font-semibold">
-                    Regional Distribution
+                    Regional distribution
                   </CardTitle>
                   <Globe className="w-5 h-5 text-primary" />
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                   {regionData.map((region) => (
                     <div
                       key={region.name}
@@ -515,8 +505,7 @@ export default function AnalyticsPage() {
                           {region.name}
                         </span>
                         <span
-                          className="text-lg font-bold"
-                          style={{ color: region.color }}
+                          className="text-lg font-medium text-foreground"
                         >
                           {region.value}%
                         </span>
