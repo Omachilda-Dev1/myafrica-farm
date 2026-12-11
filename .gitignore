@@ -25,3 +25,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# design checks (local only)
+.taste-skill/chrome-*
+shots/
+.taste-skill/
+.impeccable/

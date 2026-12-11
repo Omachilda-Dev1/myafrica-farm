@@ -7,7 +7,6 @@ import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { farms, type Farm } from "@/lib/mock-data";
 import { FadeInUp, TiltCard, AnimatedCounter } from "@/components/ui/animated";
-import { ImageSlider } from "@/components/ui/image-slider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -39,7 +38,7 @@ const riskLevels = ["All", "Low", "Medium", "High"];
 const sortOptions = [
   { value: "roi-high", label: "Highest ROI" },
   { value: "roi-low", label: "Lowest ROI" },
-  { value: "funded", label: "Most Funded" },
+  { value: "funded", label: "Most funded" },
   { value: "newest", label: "Newest" },
 ];
 
@@ -83,43 +82,35 @@ export default function MarketplacePage() {
     });
 
   return (
-    <main className="min-h-screen">
+    <main id="main" className="min-h-screen">
       <Navigation />
 
       {/* Hero Section */}
       <section className="pt-32 pb-16 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background" />
-        <div className="absolute top-20 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
 
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <FadeInUp>
-            <div className="text-center max-w-3xl mx-auto">
-              <Badge variant="outline" className="mb-4 px-4 py-1.5 text-primary border-primary/30">
-                Marketplace
-              </Badge>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-                Discover Premium<br />
-                <span className="text-gradient font-serif italic">Farm Investments</span>
+            <div className="max-w-3xl">
+                            <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-foreground mb-6">
+                Farms open for funding
               </h1>
               <p className="text-lg text-muted-foreground mb-8">
-                Browse carefully vetted agricultural opportunities across Africa.
-                Filter by crop type, risk level, and expected returns.
+                Every listing names its farmer, its crop and its term. Filter by crop, risk or expected return, then open a farm to see the season plan.
               </p>
 
               {/* Quick Stats */}
-              <div className="flex flex-wrap justify-center gap-6 text-sm">
+              <div className="flex flex-wrap gap-3 text-sm">
                 <div className="glass px-4 py-2 rounded-full">
-                  <span className="text-muted-foreground">Active Projects:</span>{" "}
+                  <span className="text-muted-foreground">Farms listed:</span>{" "}
                   <span className="font-bold text-foreground">{farms.length}</span>
                 </div>
                 <div className="glass px-4 py-2 rounded-full">
-                  <span className="text-muted-foreground">Avg. ROI:</span>{" "}
-                  <span className="font-bold text-primary">26.3%</span>
+                  <span className="text-muted-foreground">Minimum:</span>{" "}
+                  <span className="font-medium text-foreground">$1,000</span>
                 </div>
                 <div className="glass px-4 py-2 rounded-full">
-                  <span className="text-muted-foreground">Total Funded:</span>{" "}
-                  <span className="font-bold text-foreground">$1.2M+</span>
+                  <span className="text-muted-foreground">Terms:</span>{" "}
+                  <span className="font-medium text-foreground">12 to 24 months</span>
                 </div>
               </div>
             </div>
@@ -261,7 +252,7 @@ export default function MarketplacePage() {
                   {/* Mobile Crop Type */}
                   <div>
                     <label className="text-sm text-muted-foreground mb-2 block">
-                      Crop Type
+                      Crop type
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {cropTypes.map((crop) => (
@@ -284,7 +275,7 @@ export default function MarketplacePage() {
                   {/* Mobile Risk Level */}
                   <div>
                     <label className="text-sm text-muted-foreground mb-2 block">
-                      Risk Level
+                      Risk level
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {riskLevels.map((risk) => (
@@ -331,13 +322,13 @@ export default function MarketplacePage() {
           <div className="flex items-center justify-between mb-6">
             <p className="text-muted-foreground">
               Showing <span className="font-medium text-foreground">{filteredFarms.length}</span>{" "}
-              investment opportunities
+              {filteredFarms.length === 1 ? "farm" : "farms"}
             </p>
           </div>
 
           {/* Grid View */}
           {viewMode === "grid" && (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredFarms.map((farm, index) => (
                 <FadeInUp key={farm.id} delay={index * 0.05}>
                   <FarmCard farm={farm} />
@@ -375,7 +366,7 @@ export default function MarketplacePage() {
                   setRoiRange([0, 50]);
                 }}
               >
-                Clear Filters
+                Clear filters
               </Button>
             </div>
           )}
@@ -392,9 +383,15 @@ function FarmCard({ farm }: { farm: Farm }) {
   return (
     <TiltCard>
       <Link href={`/project/${farm.id}`}>
-        <div className="glass-heavy rounded-2xl overflow-hidden h-full group hover:glow-border-emerald transition-all duration-300">
+        <div className="glass-heavy rounded-2xl overflow-hidden h-full group hover:-translate-y-0.5 transition-all duration-300">
           <div className="relative aspect-video">
-            <ImageSlider images={farm.images} showControls={false} />
+            <Image
+              src={farm.images[0]}
+              alt={`${farm.cropType} at ${farm.name}`}
+              fill
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
             <div className="absolute top-3 left-3 z-10 flex gap-2">
               <Badge className="bg-primary/90 text-primary-foreground backdrop-blur-sm">
                 {farm.cropType}
@@ -404,13 +401,10 @@ function FarmCard({ farm }: { farm: Farm }) {
               <Badge
                 variant="outline"
                 className={cn(
-                  "backdrop-blur-sm border-white/30 text-white capitalize",
-                  farm.riskLevel === "low" && "bg-green-500/20",
-                  farm.riskLevel === "medium" && "bg-yellow-500/20",
-                  farm.riskLevel === "high" && "bg-red-500/20"
+                  "border-transparent bg-white text-[#232323]"
                 )}
               >
-                {farm.riskLevel} risk
+                {farm.riskLevel.charAt(0).toUpperCase() + farm.riskLevel.slice(1)} risk
               </Badge>
             </div>
           </div>
@@ -428,17 +422,17 @@ function FarmCard({ farm }: { farm: Farm }) {
             </p>
 
             <div className="grid grid-cols-3 gap-3 mb-4">
-              <div className="text-center p-2 rounded-lg bg-primary/5">
+              <div className="text-center p-2 rounded-lg bg-muted">
                 <TrendingUp className="w-4 h-4 text-primary mx-auto mb-1" />
                 <div className="text-lg font-bold text-foreground">{farm.expectedROI}%</div>
                 <div className="text-xs text-muted-foreground">ROI</div>
               </div>
-              <div className="text-center p-2 rounded-lg bg-accent/10">
-                <Clock className="w-4 h-4 text-accent mx-auto mb-1" />
+              <div className="text-center p-2 rounded-lg bg-muted">
+                <Clock className="w-4 h-4 text-primary mx-auto mb-1" />
                 <div className="text-lg font-bold text-foreground">{farm.duration}</div>
                 <div className="text-xs text-muted-foreground">Months</div>
               </div>
-              <div className="text-center p-2 rounded-lg bg-primary/5">
+              <div className="text-center p-2 rounded-lg bg-muted">
                 <Users className="w-4 h-4 text-primary mx-auto mb-1" />
                 <div className="text-lg font-bold text-foreground">{farm.investors}</div>
                 <div className="text-xs text-muted-foreground">Investors</div>
@@ -458,7 +452,7 @@ function FarmCard({ farm }: { farm: Farm }) {
             </div>
 
             <Button className="w-full rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground">
-              View Details
+              See the farm
             </Button>
           </div>
         </div>
@@ -471,14 +465,14 @@ function FarmCard({ farm }: { farm: Farm }) {
 function FarmListItem({ farm }: { farm: Farm }) {
   return (
     <Link href={`/project/${farm.id}`}>
-      <div className="glass-heavy rounded-2xl overflow-hidden group hover:glow-border-emerald transition-all duration-300">
+      <div className="glass-heavy rounded-2xl overflow-hidden group hover:-translate-y-0.5 transition-all duration-300">
         <div className="flex flex-col md:flex-row">
           <div className="relative w-full md:w-64 h-48 md:h-auto flex-shrink-0">
             <Image
               src={farm.images[0] || "/placeholder.svg"}
               alt={farm.name}
               fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <Badge className="absolute top-3 left-3 bg-primary/90 text-primary-foreground backdrop-blur-sm">
               {farm.cropType}
@@ -492,13 +486,12 @@ function FarmListItem({ farm }: { farm: Farm }) {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "capitalize",
-                      farm.riskLevel === "low" && "border-green-500 text-green-600",
-                      farm.riskLevel === "medium" && "border-yellow-500 text-yellow-600",
-                      farm.riskLevel === "high" && "border-red-500 text-red-600"
+                                            farm.riskLevel === "low" && "border-chart-1 text-chart-1",
+                      farm.riskLevel === "medium" && "border-amber-700 text-amber-700",
+                      farm.riskLevel === "high" && "border-red-700 text-red-700"
                     )}
                   >
-                    {farm.riskLevel} risk
+                    {farm.riskLevel.charAt(0).toUpperCase() + farm.riskLevel.slice(1)} risk
                   </Badge>
                   <span className="flex items-center gap-1 text-muted-foreground text-sm">
                     <MapPin className="w-3 h-3" />
@@ -534,7 +527,7 @@ function FarmListItem({ farm }: { farm: Farm }) {
                 <Progress value={farm.fundingProgress} className="h-2" />
               </div>
               <Button className="md:w-auto rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground">
-                Invest Now
+                Invest in this farm
               </Button>
             </div>
           </div>

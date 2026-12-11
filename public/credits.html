@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyAfrica Farm: photograph credits</title>
+<meta name="description" content="The photographers, licences and source pages of the photographs on the MyAfrica Farm website.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MyAfrica Farm: farm investments across Africa">
+<meta property="og:description" content="Fund a working farm from $1,000 and follow it from planting to payout.">
+<meta property="og:image" content="/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#ffffff">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f3f3f3; --p-ink: #232323; --p-muted: #686868;
+  --p-accent: #a1ffcb; --p-accent-ink: #232323; --p-action: #232323; --p-action-ink: #ffffff;
+  --p-inv-bg: #232323; --p-inv-surface: #303030; --p-inv-ink: #ffffff; --p-inv-muted: #a4a4a4;
+  --p-inv-accent: #a1ffcb; --p-inv-accent-ink: #232323; --p-inv-action: #a1ffcb; --p-inv-action-ink: #232323;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/slider/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<!-- page CSS: only what sits inside a visual, and one --p-h per card group -->
+<style>
+  /* hero collage: pieces sized in % of the collage, their text in container units */
+  .ly-collage { container-type: inline-size; }
+  .ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 22px 48px -22px rgb(0 0 0 / .4); }
+  .ly-collage .pc { background: #fff; color: #232323; padding: 3.4cqw 3.6cqw; display: grid; gap: 1.8cqw; align-content: start;
+                    font: 400 max(13px, 2cqw)/1.35 var(--font-text); }
+  .pc .lbl { color: #686868; font-size: max(13px, 1.8cqw); }
+  .pc .ttl { font: 500 max(14px, 2.6cqw)/1.2 var(--font-text); letter-spacing: -0.01em; }
+  .pc .big { font: 400 max(20px, 5.4cqw)/1 var(--font-display); letter-spacing: -0.03em; }
+  .pc .bar { height: 1.2cqw; min-height: 6px; border-radius: 99px; background: #ececec; overflow: hidden; }
+  .pc .bar > i { display: block; height: 100%; width: var(--w); background: #232323; border-radius: inherit; }
+  .pc .kv { display: flex; justify-content: space-between; gap: 2cqw; padding-top: 1.4cqw; border-top: 1px solid #ececec; }
+  .pc .kv b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .pc .ok { display: inline-flex; align-items: center; gap: 1cqw; }
+  .pc .ok::before { content: ""; width: 1.3cqw; height: 1.3cqw; min-width: 7px; min-height: 7px; border-radius: 50%; background: #1f9d5c; }
+  .pc .go { justify-self: start; background: #232323; color: #fff; border-radius: 1.2cqw; padding: 1.2cqw 2.4cqw; font-weight: 500; }
+  .pc .acc { background: #a1ffcb; border-radius: .8cqw; padding: 0 1cqw; }
+  @media (max-width: 639px) { .pc .hide-sm { display: none; } }
+
+  /* app-frame: the activity list beside the open investment, one window */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  /* the open investment, drawn in the kit's tokens */
+  .inv { padding: 24px 28px; display: grid; gap: 20px; align-content: start; font: 400 13px/1.45 var(--font-text); color: var(--u-ink); }
+  .inv__head { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+  .inv__head h4 { margin: 0; font: 500 18px/1.25 var(--font-text); letter-spacing: -0.01em; }
+  .inv__head p { margin: 2px 0 0; color: var(--u-muted); }
+  .inv__figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .inv__figs div { border: 1px solid var(--u-line); border-radius: 10px; padding: 12px; display: grid; gap: 2px; }
+  .inv__figs span { color: var(--u-muted); font-size: 12px; }
+  .inv__figs b { font: 500 18px/1.2 var(--font-text); font-variant-numeric: tabular-nums; }
+  .inv__figs .is-up b { background: var(--u-tint); border-radius: 4px; justify-self: start; padding: 0 4px; margin-left: -4px; }
+  .inv h5 { margin: 0; font: 500 13px/1.3 var(--font-text); color: var(--u-muted); }
+  .inv__season { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .inv__season li { list-style: none; display: grid; gap: 6px; font-size: 12px; color: var(--u-muted); }
+  .inv__season li::before { content: ""; height: 6px; border-radius: 99px; background: var(--u-fill-2); }
+  .inv__season li.is-done::before { background: var(--u-ink); }
+  .inv__season li.is-now::before { background: var(--u-accent); box-shadow: inset 0 0 0 1px var(--u-ink); }
+  .inv__season li b { display: block; color: var(--u-ink); font-weight: 500; }
+  .inv__season, .inv__pay { margin: 0; padding: 0; }
+  .inv__pay li { list-style: none; display: grid; grid-template-columns: 1fr auto auto; gap: 16px; padding: 10px 0; border-top: 1px solid var(--u-line); }
+  .inv__pay li span:nth-child(2) { color: var(--u-muted); }
+  .inv__pay li b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  @media (max-width: 1279px) { .inv__season { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; } }
+  @media (max-width: 639px) { .inv { padding: 16px; } .inv__figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  #how .panel { --p-h: 336px; }
+  @media (max-width: 639px) { #how .panel { --p-h: 280px; } }
+  /* the three steps stack on a tablet: two screens there (layout-v4.md section 2) */
+  @media (min-width: 640px) and (max-width: 1023px) { #how { --h: 2; } }
+  #farms .tile__media img { object-position: 50% 50%; }
+  #farms .tile__media picture { display: contents; }
+  /* tall tiles on a desktop, so each row of three fills its screen */
+  @media (min-width: 1024px) { #farms .tile { --tile-ratio: 4 / 5; } }
+  /* farm tiles: three across on a tablet; on a phone two small tiles and the third across, so no row is half empty */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #farms .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #farms .grid > .tile { grid-column: auto; }
+    #farms .tile__head { flex-direction: column; gap: 0; }
+  }
+  @media (max-width: 639px) {
+    #farms .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #farms .grid > .tile { grid-column: auto; }
+    #farms .grid > .tile:nth-child(3) { grid-column: 1 / -1; }
+    #farms .grid > .tile:nth-child(3) .tile__media { aspect-ratio: 16 / 9; }
+    #farms .tile__head { flex-direction: column; gap: 0; }
+    #farms .tile__head > h3 { font-size: 16px; }
+  }
+  /* figures inside the drawn UI: proportional, so commas sit close to their digits */
+  html .ui, html .ui *, html .pc, html .pc * { font-variant-numeric: normal; }
+  /* the statement's line and the section lines are read as text: ink, not grey */
+  #paid .mo-la__sub { color: var(--ink); }
+  /* the name across the .wrap, sized to fit its 13 letters at every width */
+  .close__word { font-size: min(200px, calc((100vw - 2 * var(--gut)) / 6.4)); line-height: 1; }
+</style>
+</head>
+<body>
+<!-- type: software (a fintech app: investors fund harvests on working farms)
+     deal: hero triptych, nav nav-mega, close close-word, footer footer-columns, rhythm dark-band (#farmers),
+     buttons arrow, mark stack, ground sand, palette white-mint-tiles, type urbanist (schibsted dealt first, failed hero-lines); no shader effect
+     moments: letters-assemble in #paid (the statement that money comes back when the crop sells) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>MyAfrica Farm</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#farms">Farms <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Coffee, tea and cocoa</p>
+              <a href="/project/farm-001">Serengeti Coffee Estate<span>Arusha, Tanzania, 18 months</span></a>
+              <a href="/project/farm-004">Kenyan Highland Tea<span>Kericho, Kenya, 15 months</span></a>
+              <a href="/project/farm-005">Ghana Cocoa Cooperative<span>Ashanti Region, 20 months</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Fruit and grapes</p>
+              <a href="/project/farm-002">Nile Valley Citrus Grove<span>Luxor, Egypt, 12 months</span></a>
+              <a href="/project/farm-003">Cape Winelands Vineyard<span>Stellenbosch, 24 months</span></a>
+              <a href="/project/farm-006">Ethiopian Avocado Estate<span>Sidama, Ethiopia, 18 months</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="/project/farm-004">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f101582391-500.jpg" width="500" height="333" alt="Hands picking ripe red coffee cherries from a branch" data-source="stand-in" data-subject="coffee harvest"></picture></div>
+              <span class="t-card">Kenyan Highland Tea</span>
+              <span class="t-small muted">90% funded, 21% expected return</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#dashboard">Dashboard</a></div>
+      <div class="nav__item"><a class="nav__link" href="#how">Investing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/marketplace">Start investing</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <p><a class="link" href="index.html">MyAfrica Farm</a></p>
+  <section class="credits-list" id="credits" aria-labelledby="credits-h">
+    <h1 id="credits-h">Photograph credits</h1>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Picking_ripe_coffee_berries,_in_Kuria_east_Kenya.jpg">Elite Jac</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Cocoa_pods_in_Soubr%C3%A9.jpg">Milequem Diarassouba</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Stellenbosch_Vineyard.jpg">Dfmalan</a>, <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Tea_carpet_plantation_of_Kericho_highlands,_in_Kenya.jpg">Carter.Maina</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, adapted</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Sao_Tome_Ponta_Figo_Hike_Cocoa_Pods_5_(16062933689).jpg">Chuck Moravec</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, adapted</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Ugandan_green_avocado_fruit_on_the_Tree.jpg">Denis kasozi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, adapted</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Hands-that-are-picking-coffee-beans-from-coffee-tree.jpg">Saddymonster</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Vineyards_in_Stellenbosch_II.jpg">Matthias Bethke</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, adapted</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Man_picking_ripe_Coffee_in_Mityana_Uganda.jpg">Denis kasozi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, adapted</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Woman_farmer_in_Kenya.jpg">CIAT</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Teapickers-near-kericho.JPG">Ed Roberts</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Lemon_Orchard_in_the_Galilee_by_David_Shankbone.jpg">David Shankbone</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, adapted</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Open_coffee_cherry.jpg">Roger Burger</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Fund your first harvest</h2><p class="t-lead">From $1,000, with terms of 12 to 24 months.</p></div>
+        <a class="btn btn--primary" href="/marketplace">Start investing<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">MyAfrica Farm</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>MyAfrica Farm</a>
+          <p class="footer__lede">Investing in working farms</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Farms</h3><ul><li><a href="#farms">Open farms</a></li><li><a href="/marketplace">Marketplace</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Dashboard</h3><ul><li><a href="/portfolio">Portfolio</a></li><li><a href="/wallet">Wallet</a></li><li><a href="/analytics">Analytics</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Investing</h3><ul><li><a href="#how">Three steps</a></li><li><a href="#paid">Payouts</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#questions">Answers</a></li><li><a href="mailto:hello@myafricafarm.example">Email us</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 MyAfrica Farm</span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="/marketplace">Start investing</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

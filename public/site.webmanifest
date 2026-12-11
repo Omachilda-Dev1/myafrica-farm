@@ -1,7 +1,7 @@
 {
   "name": "MyAfrica Farm",
   "short_name": "MyAfrica Farm",
-  "description": "Empowering Africa through sustainable agriculture and agritech innovation",
+  "description": "Fund a coffee, tea or cocoa harvest from $1,000 and follow it from planting to payout.",
   "icons": [
     {
       "src": "/favicon-16x16.png",
@@ -19,7 +19,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#22c55e",
+  "theme_color": "#ffffff",
   "background_color": "#ffffff",
   "display": "standalone",
   "start_url": "/",

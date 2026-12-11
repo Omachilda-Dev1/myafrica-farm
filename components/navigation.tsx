@@ -2,187 +2,127 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
-import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  Sun,
-  Moon,
-  Menu,
-  X,
-  Leaf,
-  LayoutDashboard,
-  Store,
-  PieChart,
-  Wallet,
-  TrendingUp,
-} from "lucide-react";
 
 const navLinks = [
-  { href: "/", label: "Home", icon: Leaf },
-  { href: "/marketplace", label: "Marketplace", icon: Store },
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/portfolio", label: "Portfolio", icon: TrendingUp },
-  { href: "/analytics", label: "Analytics", icon: PieChart },
-  { href: "/wallet", label: "Wallet", icon: Wallet },
+  { href: "/marketplace", label: "Farms" },
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/analytics", label: "Analytics" },
+  { href: "/wallet", label: "Wallet" },
 ];
+
+export function Mark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
+      <rect x="2" y="2.5" width="20" height="5.5" rx="2.75" />
+      <rect x="2" y="9.25" width="14" height="5.5" rx="2.75" />
+      <rect x="2" y="16" width="8" height="5.5" rx="2.75" />
+    </svg>
+  );
+}
 
 export function Navigation() {
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isOpen]);
+
+  const isActive = (href: string) =>
+    pathname === href || (href === "/marketplace" && pathname.startsWith("/project"));
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-        isScrolled
-          ? "glass-heavy py-3"
-          : "bg-transparent py-5"
-      )}
-    >
-      <div className="container mx-auto px-4 md:px-6">
-        <nav className="flex items-center justify-between">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 group"
-          >
-            <div className="relative w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center overflow-hidden group-hover:scale-110 transition-transform duration-300">
-              <Leaf className="w-6 h-6 text-primary" />
-              <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-lg font-bold tracking-tight text-foreground">
-                MyAfrica
-              </span>
-              <span className="text-xs text-primary font-medium -mt-1">FARM</span>
-            </div>
-          </Link>
+    <header className="fixed left-0 right-0 top-0 z-50 w-full border-b border-border bg-background">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-background"
+      >
+        Skip to content
+      </a>
+      <nav className="container mx-auto flex h-16 items-center justify-between gap-6 px-4 md:px-6">
+        <Link href="/" className="flex items-center gap-2 text-foreground">
+          <Mark className="h-5 w-5 text-foreground" />
+          <span className="text-lg font-medium tracking-tight">MyAfrica Farm</span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "relative px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300",
-                    isActive
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {isActive && (
-                    <span className="absolute inset-0 rounded-xl bg-primary/10 animate-in fade-in duration-300" />
-                  )}
-                  <span className="relative flex items-center gap-2">
-                    <link.icon className="w-4 h-4" />
-                    {link.label}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center gap-3">
-            {/* Theme Toggle */}
-            {mounted && (
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="relative rounded-xl overflow-hidden group"
-              >
-                <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                {theme === "dark" ? (
-                  <Sun className="h-5 w-5 text-accent transition-transform duration-500 group-hover:rotate-180" />
-                ) : (
-                  <Moon className="h-5 w-5 text-primary transition-transform duration-500 group-hover:rotate-12" />
-                )}
-                <span className="sr-only">Toggle theme</span>
-              </Button>
-            )}
-
-            {/* CTA Button */}
-            <Link href="/marketplace" className="hidden md:block">
-              <Button className="rounded-xl px-6 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-                Start Investing
-              </Button>
-            </Link>
-
-            {/* Mobile Menu Toggle */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="lg:hidden rounded-xl"
-              onClick={() => setIsOpen(!isOpen)}
+        <div className="hidden flex-1 items-center gap-1 lg:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={cn(
+                "rounded-md px-3 py-2 text-sm transition-colors",
+                isActive(link.href)
+                  ? "text-foreground underline decoration-1 underline-offset-[6px]"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
             >
-              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
-          </div>
-        </nav>
+              {link.label}
+            </Link>
+          ))}
+        </div>
 
-        {/* Mobile Navigation */}
+        <div className="flex items-center gap-2">
+          <Link
+            href="/marketplace"
+            className="hidden h-10 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition-[transform,background-color] hover:-translate-y-px hover:bg-foreground/90 active:translate-y-0 md:inline-flex"
+          >
+            Start investing
+          </Link>
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground hover:bg-muted lg:hidden"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            onClick={() => setIsOpen((o) => !o)}
+          >
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
+
+      {isOpen && (
         <div
-          className={cn(
-            "lg:hidden overflow-hidden transition-all duration-500",
-            isOpen ? "max-h-96 mt-4" : "max-h-0"
-          )}
+          id="mobile-menu"
+          className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto border-t border-border bg-background px-4 py-6 lg:hidden"
         >
-          <div className="glass rounded-2xl p-4 space-y-2">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
+          <ul className="space-y-1">
+            {navLinks.map((link) => (
+              <li key={link.href}>
                 <Link
-                  key={link.href}
                   href={link.href}
-                  onClick={() => setIsOpen(false)}
+                  aria-current={isActive(link.href) ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300",
-                    isActive
-                      ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    "block rounded-md px-3 py-3 text-2xl tracking-tight",
+                    isActive(link.href) ? "text-foreground" : "text-muted-foreground",
                   )}
                 >
-                  <link.icon className="w-5 h-5" />
                   {link.label}
                 </Link>
-              );
-            })}
-            <Link
-              href="/marketplace"
-              onClick={() => setIsOpen(false)}
-              className="block mt-4"
-            >
-              <Button className="w-full rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
-                Start Investing
-              </Button>
-            </Link>
-          </div>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/marketplace"
+            className="mt-8 flex h-12 w-full items-center justify-center rounded-md bg-foreground text-base font-medium text-background"
+          >
+            Start investing
+          </Link>
         </div>
-      </div>
+      )}
     </header>
   );
 }
